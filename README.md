@@ -1,19 +1,14 @@
-# ZERO TRUST — Cyber Range
-Browser-only fictional training environment. Select Red or Blue at launch.
+# ZERO TRUST — ZERO CITY
+
+Third-person fictional cyber range. Red Team explores a small city with ORBIT BANK, NIMBUS CLOUD and SIGNAL TECH; Blue Team retains the SOC incident-response lab.
 
 ## Run
-```sh
 npm install
 npm run dev
 npm test
 npm run build
-```
 
-## Red Team
-Three assessment missions: ORBIT (authorization audit), NIMBUS (cloud configuration), SIGNAL (service dependencies). Start with a fictional domain; investigate DNS, HTTP, portal, role comparisons and approved audit reports. Classify evidence, verify, then open the training proof page. Normal employee demo login is not exploitation. Risk, timer, results and local records are included.
+## City controls
+WASD/arrow keys: move. Shift: run. Right drag: camera. M: map. E near a building: sit and open laptop. Esc or close button: return to city at any time. Each opened target keeps its investigation state for the current city session, including elapsed time. No Red Team deadline; Blue Team retains its existing limit. Completion and aggregate records are stored locally. Reload or exit the city resets unfinished investigation state.
 
-## Blue Team
-3D SOC with six incident-response scenarios, simulated CLI and per-host terminal history. Existing engine preserved.
-
-## Limits
-No external network requests, actual shell, real credentials, or real exploit execution. Red Team is a synthetic security assessment game, not a penetration testing exploit engine. Cloud and DB are simplified dependency/configuration models. No LLM yet. Continuous clock intentionally omits pause; original assignment C15 remains unmet. CI and manual browser checks must be verified before release. MIT License.
+All targets and data are fictional. Red missions are synthetic assessment and evidence-verification puzzles, not actual exploitation or shell execution. No external network access. Procedural character and city graphics, no imported assets. Tests and deployment need verification. MIT.
