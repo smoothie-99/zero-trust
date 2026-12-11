@@ -1,5 +1,6 @@
 import {describe,it,expect} from 'vitest';
 import {start,request,verify,loginDemo,logout,tick,command,score} from './engine';
+import {company} from './companies';
 import {parseRecords} from './records';
 describe('isolated red missions',()=>{
  it('open world clock has no deadline',()=>{const s=tick(start('authorization',0),900000);expect(s.phase).toBe('running');expect(s.elapsed).toBe(900000)});
@@ -12,3 +13,5 @@ describe('isolated red missions',()=>{
  it('blocks external commands and resets state',()=>{const s=start();expect(command(s,'curl https://external.example/').state).toEqual(s);expect(start().evidence).toEqual([])});
  it('handles broken stored records',()=>{expect(parseRecords('{bad')).toEqual({best:0,plays:0,wins:0});expect(parseRecords(null).plays).toBe(0)});
 });
+
+describe('separate company scopes',()=>{it('uses distinct documentation addresses',()=>{const a=start('authorization'),b=start('cloud');expect(company(a.mission).domain).not.toBe(company(b.mission).domain);expect(command(b,'dig nimbus.example.test').out).toContain('198.51.100.40');expect(command(b,'curl https://orbit.example.test/status').state).toEqual(b)});it('returns company-specific document and resource data',()=>{const b=loginDemo(start('cloud'));expect(request(b,'/api/documents').response.body).toContain('Storage inventory');expect(request(b,'/audit/cloud').response.body).toContain('nimbus-training-assets');expect(request(b,'/').response.headers['X-Training-Environment']).toBe('NIMBUS CLOUD')});it('does not share evidence or sessions across missions',()=>{const a=request(loginDemo(start()),'/status').state;const b=start('cloud');expect(a.session.role).toBe('employee');expect(b.session.role).toBe('guest');expect(b.evidence).toEqual([])});});
