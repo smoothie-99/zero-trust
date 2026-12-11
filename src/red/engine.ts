@@ -1,3 +1,4 @@
+import {createLinux,linuxCommand,type Linux} from './linux';
 import {experiment,comparisonComplete,type Experiment,type Sample,type Mode} from './inputLab';
 import {company} from './companies';
 import {health,serviceStatus,architecture,type Infrastructure} from './infra';
@@ -9,8 +10,8 @@ export type Phase='ready'|'running'|'won'|'lost';
 export type Asset='domain'|'web'|'api'|'docs'|'db'|'cloud';
 export type Page='/'|'/status'|'/policy'|'/restricted'|'/login'|'/api/profile'|'/api/documents'|'/architecture'|'/audit/cloud'|'/audit/health';
 export type Response={method:'GET'|'POST';path:Page|'/logout';status:number;headers:Record<string,string>;body:string;role:string;at:number};
-export type Lab={mission:MissionId;limit:number;pressure:number;infra:Infrastructure;session:Session;phase:Phase;elapsed:number;assets:Asset[];observations:string[];evidence:string[];requests:Response[];risk:number;page:Page;proof:boolean;finding:Finding|null;log:string[];reason:string;attempts:number;experiments:Experiment[]};
-export const initial=(mission:MissionId='authorization',limit=duration,pressure=20):Lab=>({mission,limit,pressure,infra:missionInfra(mission),session:guest(),phase:'ready',elapsed:0,assets:['domain'],observations:[],evidence:[],requests:[],risk:0,page:'/',proof:false,finding:null,log:[],reason:'',attempts:0,experiments:[]});
+export type Lab={mission:MissionId;limit:number;pressure:number;infra:Infrastructure;session:Session;phase:Phase;elapsed:number;assets:Asset[];observations:string[];evidence:string[];requests:Response[];risk:number;page:Page;proof:boolean;finding:Finding|null;log:string[];reason:string;attempts:number;experiments:Experiment[];linux:Linux};
+export const initial=(mission:MissionId='authorization',limit=duration,pressure=20):Lab=>({mission,limit,pressure,infra:missionInfra(mission),session:guest(),phase:'ready',elapsed:0,assets:['domain'],observations:[],evidence:[],requests:[],risk:0,page:'/',proof:false,finding:null,log:[],reason:'',attempts:0,experiments:[],linux:createLinux()});
 export const start=(mission:MissionId='authorization',limit=duration,pressure=20):Lab=>({...initial(mission,limit,pressure),phase:'running',log:['승인된 가상 훈련 범위: '+company(mission).domain]});
 export function tick(s:Lab,elapsed:number):Lab{if(s.phase!=='running')return s;const t=s.limit===0?Math.max(s.elapsed,elapsed):Math.min(s.limit,Math.max(s.elapsed,elapsed));return s.limit>0&&t>=s.limit?{...s,elapsed:t,phase:'lost',reason:'제한 시간 종료'}:{...s,elapsed:t}}
 function log(s:Lab,msg:string):Lab{return {...s,log:[...s.log,msg].slice(-100)}}
@@ -42,8 +43,9 @@ export function request(s:Lab,path:Page):{state:Lab;response:Response}{
 export function loginDemo(s:Lab):Lab{if(s.phase!=='running')return s;if(!health(s.infra).api)return log(s,'로그인 실패: API 서비스 장애');if(s.session.role==='employee')return s;const session=demoEmployee(s.mission);const q=response({...s,session},'/login',200,JSON.stringify(profile(session),null,2),'POST');return log(record({...s,session},q),'제공된 직원 데모 계정으로 정상 로그인')}
 export function logout(s:Lab):Lab{if(s.phase!=='running'||s.session.role==='guest')return s;return log(record({...s,session:guest(),page:'/login'},response(s,'/logout',200,'Session closed','POST')),'가상 세션 종료')}
 export function runExperiment(s:Lab,sample:Sample,mode:Mode):Lab{if(s.phase!=='running'||!s.assets.includes('api'))return s;const result=experiment(s.mission,sample,mode);if(!result)return s;const experiments=[...s.experiments.filter(x=>x.sample!==sample||x.mode!==mode),result];const n=log({...s,experiments},'입력 처리 비교: '+sample+' / '+mode+' / '+result.outcome);return comparisonComplete(s.mission,experiments)?discover(n,[],'입력 경계 비교 실습 완료','input-comparison'):n}
+export function runLinux(s:Lab,raw:string):{state:Lab;out:string}{if(s.phase!=='running'||s.mission!=='linux'||!s.assets.includes('api'))return {state:s,out:'가상 서버를 조사하려면 NEXUS 서비스 상태를 확인하세요.'};const r=linuxCommand(s.linux,raw);let n={...s,linux:r.state};for(const e of r.state.evidence)if(!n.evidence.includes(e))n=discover(n,[],'Linux 감사 증거: '+e,e);return {state:n,out:r.out}}
 export function verify(s:Lab,finding:Finding):Lab{if(s.phase!=='running'||s.proof)return s;const mission=missions[s.mission];const missing=mission.evidence.filter(e=>!s.evidence.includes(e));if(missing.length)return log(s,'검증 불가: 추가 증거 '+missing.length+'개 필요');
- const actual= s.mission==='authorization'?'policy-conflict':s.mission==='cloud'&&!s.infra.storagePrivate?'cloud-exposure':s.mission==='availability'&&!health(s.infra).db?'outage':'consistent';
+ const actual= s.mission==='linux'&&s.linux.files.some(f=>f.path==='/srv/training/operations-note.txt'&&(f.mode&4)!==0)?'permission-drift':s.mission==='authorization'?'policy-conflict':s.mission==='cloud'&&!s.infra.storagePrivate?'cloud-exposure':s.mission==='availability'&&!health(s.infra).db?'outage':'consistent';
  if(finding!==actual||finding!==mission.finding)return risk({...s,finding,attempts:s.attempts+1},'검증 실패: 증거와 분류 불일치');
  return log({...s,finding,proof:true,attempts:s.attempts+1},'증거 검증 통과. 별도의 훈련 증표가 해제되었습니다. 실제 권한은 변경되지 않습니다.')}
 export function score(s:Lab):number{return s.phase==='won'?Math.max(0,1000-Math.floor(s.elapsed/1000)-s.risk*2):0}

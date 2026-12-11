@@ -4,7 +4,7 @@ export type Mode='unsafe'|'safe';
 export type Experiment={sample:Sample;mode:Mode;input:string;interpretation:string;outcome:string;boundaryPreserved:boolean};
 export const samples:Record<Sample,{label:string;value:string}>={normal:{label:'일반 입력',value:'Orbit report'},punctuation:{label:'구두점 포함 입력',value:"O'Reilly report"},markup:{label:'서식 문자 포함 입력',value:'<b>Training</b>'}};
 export function experiment(mission:MissionId,sample:Sample,mode:Mode):Experiment|null{
- if(mission==='cloud')return null;
+ if(mission==='cloud'||mission==='linux')return null;
  const input=samples[sample].value;
  if(mission==='authorization'){
  const broken=mode==='unsafe'&&sample==='punctuation';
@@ -14,7 +14,7 @@ export function experiment(mission:MissionId,sample:Sample,mode:Mode):Experiment
  return {sample,mode,input,interpretation:mode==='safe'?'Text output: input remains literal data':'Illustrative markup interpretation model',outcome:broken?'Simulated markup formatting changed; no code executed':'Literal text displayed',boundaryPreserved:!broken}
 }
 export function comparisonComplete(mission:MissionId,results:Experiment[]):boolean{
- if(mission==='cloud')return true;
+ if(mission==='cloud'||mission==='linux')return true;
  const sample=mission==='authorization'?'punctuation':'markup';
  return results.some(r=>r.sample===sample&&r.mode==='unsafe'&&!r.boundaryPreserved)&&results.some(r=>r.sample===sample&&r.mode==='safe'&&r.boundaryPreserved)
 }

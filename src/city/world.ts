@@ -1,10 +1,11 @@
 export type Point={x:number;z:number};
-export type TargetId='bank'|'cloud'|'tech';
+export type TargetId='bank'|'cloud'|'tech'|'idc';
 export type Building={id:TargetId;name:string;subtitle:string;x:number;z:number;width:number;depth:number;height:number;color:string};
 export const buildings:Building[]=[
 {id:'bank',name:'ORBIT BANK',subtitle:'Financial district',x:-13,z:-10,width:12,depth:10,height:9,color:'#708596'},
 {id:'cloud',name:'NIMBUS CLOUD',subtitle:'Cloud campus',x:13,z:-10,width:12,depth:10,height:13,color:'#5d8190'},
-{id:'tech',name:'SIGNAL TECH',subtitle:'Technology park',x:13,z:12,width:12,depth:10,height:8,color:'#7c778b'}
+{id:'tech',name:'SIGNAL TECH',subtitle:'Technology park',x:13,z:12,width:12,depth:10,height:8,color:'#7c778b'},
+{id:'idc',name:'NEXUS IDC',subtitle:'Data center district',x:-17,z:12,width:9,depth:10,height:7,color:'#697f78'}
 ];
 export const spawn:Point={x:0,z:9};
 export const extent=28;

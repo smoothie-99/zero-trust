@@ -1,14 +1,21 @@
 # ZERO TRUST — ZERO CITY
+Third-person browser-based fictional cyber range. Explore four buildings, open a laptop, investigate synthetic systems, complete objectives and collect cosmetic rewards. Blue Team retains six SOC response scenarios.
 
-Third-person fictional cyber range. Red Team explores a small city with ORBIT BANK, NIMBUS CLOUD and SIGNAL TECH; Blue Team retains the SOC incident-response lab.
-
-## Run
+## Run locally
 npm install
-npm run dev
 npm test
 npm run build
+npm run dev
 
-## City controls
-WASD/arrow keys: move. Shift: run. Right drag: camera. M: map. E near a building: sit and open laptop. Esc or close button: return to city at any time. Each opened target keeps its investigation state for the current city session, including elapsed time. No Red Team deadline; Blue Team retains its existing limit. Completion and aggregate records are stored locally. Reload or exit the city resets unfinished investigation state.
+## Controls
+WASD / arrows move, Shift runs, right-drag orbits camera, wheel zooms, M map, E opens laptop near a building. Start a mission for a five-minute countdown. Esc or close safely withdraws before timeout; timeout or risk 100 triggers fictional arrest and respawn. Success grants a cosmetic reward once, stored locally. Withdrawal resets the unfinished attempt.
 
-All targets and data are fictional. Red missions are synthetic assessment and evidence-verification puzzles, not actual exploitation or shell execution. No external network access. Procedural character and city graphics, no imported assets. Tests and deployment need verification. MIT.
+## Red Team
+ORBIT BANK: role and policy comparison, SQL input boundary mini lab.
+NIMBUS CLOUD: synthetic object storage audit.
+SIGNAL TECH: API and dependency health, web output boundary mini lab.
+NEXUS IDC: read-only virtual Linux filesystem and permission audit.
+
+All systems are fictional, no real shell, external requests, exploit execution or credentials. Mini labs use fixed benign inputs. Procedural graphics and simplified systems; no full penetration testing engine or LLM.
+## Deploy
+Vercel: Vite preset, npm install, npm run build, dist output. See vercel.json. Deployment not yet performed. CI validates tests/build; manual browser and difficulty play records required. Original pause requirement C15 intentionally omitted. MIT.
