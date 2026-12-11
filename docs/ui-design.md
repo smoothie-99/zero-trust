@@ -1,0 +1,2 @@
+# SOC interface design
+Slate/charcoal palette. Red reserved for incidents and mission clock, green for availability/connection. One compact dashboard, wall-mounted 3D monitor, small persistent incident strip for camera-independent accessibility, one set of host tabs, keyboard-first terminal, reverse chronological incident timeline. Separate help/settings overlays, optional 2D monitor and camera reset. No changes to scenario rules. Design implementation pending build, visual and input verification at 1366x768 and 1920x1080.
