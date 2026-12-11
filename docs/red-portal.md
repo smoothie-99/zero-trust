@@ -1,0 +1,2 @@
+# ORBIT portal expansion
+Synthetic employee demo login/logout, guest/employee authorization, read-only profile and document API, in-memory session, virtual Elements/Sources/Storage/Network tabs. HTML/JS source samples are illustrative, not actual runtime DOM. The proof challenge remains evidence classification, distinct from normal employee login. No actual credentials, cookies, external requests or exploit execution. Build/browser testing pending. Blue Team unchanged.
