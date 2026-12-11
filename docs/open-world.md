@@ -1,0 +1,2 @@
+# ZERO CITY prototype
+New open-world branch preserves the previous immersive-lab. Three fictional sites, procedural 3D geometry, third-person movement, axis-aligned collision, camera orbit, nearby interaction, simple seated pose and laptop overlay. Existing assessment missions reused, with per-building completion stored locally. No external network or actual exploitation. No imported characters or motion capture; no actual banking systems. Browser/build verification pending. Next: improve models, animation, camera, city content and independent synthetic scenarios.
