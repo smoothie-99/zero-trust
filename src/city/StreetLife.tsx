@@ -1,12 +1,14 @@
 import {useRef} from 'react';
 import {useFrame} from '@react-three/fiber';
 import {Group,Mesh,Vector3,Color} from 'three';
+import type {Collider} from './physics';
 export function loopPosition(elapsed:number,speed:number,offset:number,span=54){return ((elapsed*speed+offset)%span+span)%span-span/2}
-export function StreetLife({reduced=false,arrested=false,player}:{reduced?:boolean;arrested?:boolean;player:{x:number;z:number}}){
+export function StreetLife({reduced=false,arrested=false,player,onColliders}:{reduced?:boolean;arrested?:boolean;player:{x:number;z:number};onColliders?:(v:Collider[])=>void}){
  const pedestrians=useRef<Group>(null),cars=useRef<Group>(null),police=useRef<Group>(null);const clock=useRef(0);const approach=useRef(0);
  useFrame((_,dt)=>{if(!reduced)clock.current+=Math.min(dt,.05);const t=clock.current;
  pedestrians.current?.children.forEach((p,i)=>{const side=i%2===0?1:-1;p.position.set(side*5.35,0,loopPosition(t,side*(.8+i*.08),i*9));p.rotation.y=side>0?0:Math.PI;const body=p.children[0];body.position.y=Math.abs(Math.sin(t*7+i))*.035;body.children[2].rotation.x=Math.sin(t*7+i)*.4;body.children[3].rotation.x=-Math.sin(t*7+i)*.4});
  cars.current?.children.forEach((p,i)=>{const side=i%2===0?1:-1;p.position.set(side*2.1,0,loopPosition(t,side*(4+i*.25),i*14));p.rotation.y=side>0?0:Math.PI});
+ onColliders?.([...(pedestrians.current?.children??[]).map(p=>({x:p.position.x,z:p.position.z,rx:.23,rz:.23,kind:'pedestrian' as const})),...(cars.current?.children??[]).map(p=>({x:p.position.x,z:p.position.z,rx:.9,rz:1.65,kind:'vehicle' as const}))]);
  if(police.current){if(arrested){approach.current=Math.min(1,approach.current+dt*.8);police.current.visible=true;police.current.position.set(player.x+3*(1-approach.current)+1.1,0,player.z+2.4*(1-approach.current));police.current.rotation.y=-Math.PI/2;police.current.children[0].position.y=Math.abs(Math.sin(t*8))*.05}else{approach.current=0;police.current.visible=false}}
  });
  const people=['#a17568','#445d83','#8a9170','#81768f','#4f7777','#8a6a48'];
