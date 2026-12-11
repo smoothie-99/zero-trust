@@ -1,0 +1,2 @@
+# Terminal and rendering revision
+Drei Html roots replaced with Three canvas textures; Canvas kept mounted across view changes and camera reset. Read-only firewall queries available before/after missions, host-specific runtime ports/services/rules. Network incident adds broad port; response removes it; SSH response records reject rule. Mission result dialog on win/loss. Other subsystems still scripted. Build and browser checks pending.
