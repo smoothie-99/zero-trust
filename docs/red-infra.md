@@ -1,0 +1,2 @@
+# Synthetic infrastructure
+Pure local topology of public WEB, private API/DB/Cloud. Explicit permitted links and dependency health drive virtual HTTP status. Approved read-only architecture inventory reveals internal asset roles, not direct access. Proof requires inventory evidence in addition to existing policy and service observations. All nodes start online; no player-facing outage mutation or actual network scanning, AWS/IAM engine or external connections. Build/browser tests pending.
