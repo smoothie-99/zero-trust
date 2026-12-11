@@ -1,0 +1,2 @@
+# Red Team next design
+Current Red prototype grants a fictional reviewer session after checklist completion; it does not demonstrate exploitation. Next design: scoped fictional target, discovery of synthetic artifacts, request/response simulation, evidence-based identification of policy inconsistency, controlled verification against a toy authorization model, proof and report. No external network or real shell. Brand returns to mode selection only outside running missions in both modes. Build/browser verification pending.
