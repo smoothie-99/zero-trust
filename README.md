@@ -1,7 +1,19 @@
-# ZERO TRUST — Infrastructure Lab
+# ZERO TRUST — Cyber Range
+Browser-only fictional training environment. Select Red or Blue at launch.
 
-3D/terminal incident response simulation. npm install; npm run dev; npm run build.
+## Run
+```sh
+npm install
+npm run dev
+npm test
+npm run build
+```
 
-Click a server to connect to its virtual terminal. Hover over 3D to move with WASD; right-drag to look around. Hide 3D if desired. Use actual CLI syntax shown in hints; all execution is simulated locally. Settings contain seed and AI pressure interval. Six cases: SSH, firewall, API, Docker, S3, DNS. See docs/cli-ux.md for limitations. LLM attack AI and role switching are future work. Build/browser verification pending.
+## Red Team
+Three assessment missions: ORBIT (authorization audit), NIMBUS (cloud configuration), SIGNAL (service dependencies). Start with a fictional domain; investigate DNS, HTTP, portal, role comparisons and approved audit reports. Classify evidence, verify, then open the training proof page. Normal employee demo login is not exploitation. Risk, timer, results and local records are included.
 
-MIT License.
+## Blue Team
+3D SOC with six incident-response scenarios, simulated CLI and per-host terminal history. Existing engine preserved.
+
+## Limits
+No external network requests, actual shell, real credentials, or real exploit execution. Red Team is a synthetic security assessment game, not a penetration testing exploit engine. Cloud and DB are simplified dependency/configuration models. No LLM yet. Continuous clock intentionally omits pause; original assignment C15 remains unmet. CI and manual browser checks must be verified before release. MIT License.
