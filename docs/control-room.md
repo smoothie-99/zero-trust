@@ -1,0 +1,2 @@
+# Control room revision
+Wall-mounted 3D status screen, rack labels, optional flat incident monitor, per-host terminal history and command recall. CLI alias support is limited; not a general shell parser. Service outages reduce availability; security incidents reduce integrity. The cases still use scripted state transitions, not independent infrastructure resources. Build/browser verification pending.
