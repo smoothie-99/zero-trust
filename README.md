@@ -8,7 +8,7 @@ npm run build
 npm run dev
 
 ## Controls
-WASD / arrows move, Shift runs, right-drag orbits camera, wheel zooms, M map, E opens laptop near a building. Start a mission for a five-minute countdown. Esc or close safely withdraws before timeout; timeout or risk 100 triggers fictional arrest and respawn. Success grants a cosmetic reward once, stored locally. Withdrawal resets the unfinished attempt.
+WASD / arrows move, Shift runs, mouse free orbit (or right-drag), wheel zooms, M map, E opens laptop near a building. Start a mission for a five-minute countdown. Esc or close safely withdraws before timeout; timeout or risk 100 triggers fictional arrest and respawn. Success grants a cosmetic reward once, stored locally. Withdrawal resets the unfinished attempt.
 
 ## Red Team
 ORBIT BANK: role and policy comparison, SQL input boundary mini lab.
@@ -18,7 +18,7 @@ NEXUS IDC: read-only virtual Linux filesystem and permission audit.
 
 All systems are fictional, no real shell, external requests, exploit execution or credentials. Mini labs use fixed benign inputs. Procedural graphics and simplified systems; no full penetration testing engine or LLM.
 ## Deploy
-Vercel: Vite preset, npm install, npm run build, dist output. See vercel.json. Deployment not yet performed. CI validates tests/build; manual browser and difficulty play records required. Original pause requirement C15 intentionally omitted. MIT.
+Vercel: Vite preset, npm install, npm run build, dist output. See vercel.json. Deployment not yet performed. CI validates tests/build; manual browser and difficulty play records required. Explicit mission pause/resume is supported in both modes; paused duration is excluded from the countdown. MIT.
 
 ## Camera and collision
 Move the mouse over the 3D scene for free orbit (toggle in settings); right-drag mode is available. Wheel zoom. Arcade recoil on walking/running into buildings, selected props and moving street objects; stronger at sprint speed. Reduced motion or recoil toggle disables launch. Collision is an approximate game model, not full rigid-body physics.

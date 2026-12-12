@@ -10,8 +10,9 @@ Prior commit 71b8b4f CI completed successfully. New commit CI must be checked se
 | Complete each of four targets | One reward each, no duplicate | Not run |
 | Refresh with valid / invalid storage | Persist valid records / safe defaults | Not run |
 | Focus change and resize | No unexpected pause, state maintained | Not run |
+| Explicit pause / resume | Timer, evidence, damage, stage frozen; resume same state | Automated tests added; results pending |
 | Blue six incidents | Existing behavior preserved | Not run |
 | Ten-minute session | Playable; zero console errors | Not run |
 | Public deployment and source | Anonymous access | Not run |
 
-C15 pause intentionally omitted. 10 baseline + 10 changed-pressure plays still need actual measurements. Record score, elapsed seconds, result and failure reason for each. No invented results. Production deployment not executed.
+C15 pause implemented; verify frozen timer, state and resumed progress. 10 baseline + 10 changed-pressure plays still need actual measurements. Record score, elapsed seconds, result and failure reason for each. No invented results. Production deployment not executed.
