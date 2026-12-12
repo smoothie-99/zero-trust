@@ -1,0 +1,21 @@
+round,difficulty,pressure,mission,score,elapsed_seconds,result,failure_reason,wrong_attempts,measurement_type
+1,baseline,20,authorization,992,8,won,,0,scripted_engine
+2,baseline,20,authorization,951,9,won,,1,scripted_engine
+3,baseline,20,authorization,910,10,won,,2,scripted_engine
+4,baseline,20,authorization,869,11,won,,3,scripted_engine
+5,baseline,20,authorization,828,12,won,,4,scripted_engine
+6,baseline,20,authorization,992,8,won,,0,scripted_engine
+7,baseline,20,authorization,951,9,won,,1,scripted_engine
+8,baseline,20,authorization,910,10,won,,2,scripted_engine
+9,baseline,20,authorization,869,11,won,,3,scripted_engine
+10,baseline,20,authorization,828,12,won,,4,scripted_engine
+11,changed,25,authorization,992,8,won,,0,scripted_engine
+12,changed,25,authorization,941,9,won,,1,scripted_engine
+13,changed,25,authorization,890,10,won,,2,scripted_engine
+14,changed,25,authorization,839,11,won,,3,scripted_engine
+15,changed,25,authorization,0,10,lost,가상 방어 시스템이 세션을 차단함,4,scripted_engine
+16,changed,25,authorization,992,8,won,,0,scripted_engine
+17,changed,25,authorization,941,9,won,,1,scripted_engine
+18,changed,25,authorization,890,10,won,,2,scripted_engine
+19,changed,25,authorization,839,11,won,,3,scripted_engine
+20,changed,25,authorization,0,10,lost,가상 방어 시스템이 세션을 차단함,4,scripted_engine

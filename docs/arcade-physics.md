@@ -1,0 +1,2 @@
+# Arcade collision and orbit
+Free mouse hover orbit with yaw and bounded elevation; optional right-button drag, wheel zoom. Player collision against static objects and current NPC/vehicle bounds. Recoil uses velocity, gravity, drag, substeps and landing cooldown. No rigid-body simulation or damage. Moving objects are approximate bounds, not fully physical agents. Tests cover substeps, launch and landing, camera radius. Browser behavior still requires manual verification.

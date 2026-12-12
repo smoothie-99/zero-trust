@@ -1,0 +1,2 @@
+# Release candidate scope
+Four city targets, four cosmetic rewards, Linux audit console, existing input labs and Blue SOC. Verify safe exit before/at deadline, respawn, reward persistence, all missions, two PC sizes, focus/resize, 10-minute session, console, storage corruption, and 10+10 actual plays changing only pressure. Do not fabricate results. CI unit tests/build only; no browser verification or deployment performed. No full exploit engine, real server access, imported assets, or LLM. Vercel config added; public URLs pending. C15 pause intentionally not satisfied.

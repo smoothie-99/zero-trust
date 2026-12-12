@@ -1,0 +1,2 @@
+# Red Team investigation engine
+Only fictional scope orbit.example.test and documentation IP 192.0.2.40. DNS and HTTP are read-only local simulations, no real requests. Discovery, response history, evidence classification and training proof share one state. The proof unlock is an educational verification mechanism, not a real exploit or authentication bypass. Guest stays guest. No real network scanner, exploit, credential extraction, or shell. Tests/build/browser pending. Blue Team unchanged.

@@ -1,0 +1,6 @@
+import {useState} from 'react';
+import {BlueLab} from './App';
+import {City} from './city/City';
+import {loadDone} from './city/progress';
+import {load} from './game/storage';
+export default function ModeSelect(){const [mode,setMode]=useState<'red'|'blue'|null>(null);if(mode==='red')return <City onExit={()=>setMode(null)}/>;if(mode==='blue')return <BlueLab onExit={()=>setMode(null)}/>;const progress=loadDone();const blue=load();return <main className="mode-menu"><div className="mode-kicker">AUTHORIZED CYBER RANGE / ZERO CITY</div><h1>ZERO TRUST</h1><p>가상 도시에서 보안 문제를 조사하고, 보안 관제실에서 사고를 해결하세요.</p><div className="mode-grid"><button className="mode-card red-choice" onClick={()=>setMode('red')}><small>01 / OFFENSIVE SECURITY</small><h2>RED TEAM</h2><p>3D 도시 탐험 · 기업별 보안 조사 · 장비 수집</p><span className="mode-stat">완료 구역 {progress.length}/4</span><b>ZERO CITY 입장 →</b></button><button className="mode-card blue-choice" onClick={()=>setMode('blue')}><small>02 / DEFENSIVE SECURITY</small><h2>BLUE TEAM</h2><p>보안 관제실 · 가상 서버 · 6개 사고 대응</p><span className="mode-stat">성공 {blue.wins}회 · 최고 점수 {blue.best}</span><b>보안 관제 훈련 시작 →</b></button></div><div className="mode-info"><span>RED / WASD · Space · E · M · Esc</span><span>BLUE / 대상 접속 · 명령 입력 · 검증</span></div><small>모든 시스템과 데이터는 브라우저 내부 가상 훈련 환경입니다. 실제 시스템에는 연결되지 않습니다.</small></main>}

@@ -1,0 +1,2 @@
+import {useEffect,useRef} from 'react';
+export function PauseOverlay({onResume}:{onResume:()=>void}){const button=useRef<HTMLButtonElement>(null);useEffect(()=>{button.current?.focus()},[]);return <div className="modal-backdrop pause-overlay"><section className="settings pause-dialog" role="dialog" aria-modal="true" aria-label="일시정지"><small>MISSION PAUSED</small><h2>일시정지</h2><p>시간과 임무 상태가 유지됩니다. 재개하면 같은 지점에서 계속 진행합니다.</p><button ref={button} className="primary" onClick={onResume}>계속하기</button></section></div>}

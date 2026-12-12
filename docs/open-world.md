@@ -1,0 +1,2 @@
+# Open-world release candidate
+Unlimited elapsed Red clock (limit=0); laptop close via button or Esc, mounted per target so state and timer continue when hidden. City exit resets unfinished investigations. Completion persists. Procedural character with blended sitting and limb movement, streetscape, facade details and approximate camera collision. Existing synthetic assessment missions retained; no exploit engine, external targets, LLM, imported animation assets or deployment. Browser and CI checks pending.

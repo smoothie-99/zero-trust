@@ -1,0 +1,2 @@
+import {describe,it,expect} from 'vitest';import {canInteract,soundSpec} from './audio';
+describe('city polish',()=>{it('blocks laptop during flight and recovery',()=>{expect(canInteract(true,0)).toBe(false);expect(canInteract(false,.2)).toBe(false);expect(canInteract(false,0)).toBe(true)});it('uses short distinct sounds',()=>{expect(soundSpec('impact').duration).toBeLessThan(.2);expect(soundSpec('jump').to).toBeGreaterThan(soundSpec('jump').from)})});

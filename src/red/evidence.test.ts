@@ -1,0 +1,2 @@
+import {describe,it,expect} from 'vitest';import {evidenceRows,missionHint} from './evidence';
+describe('mission evidence display',()=>{it('shows missing required evidence independently of observations',()=>{const rows=evidenceRows('authorization',['inventory','extra','policy']);expect(rows).toHaveLength(5);expect(rows.filter(x=>x.done)).toHaveLength(2)});it('uses company-specific hints',()=>{expect(missionHint('authorization')).toContain('Guest');expect(missionHint('availability')).toContain('의존성');expect(missionHint('linux')).toContain('Linux')})});

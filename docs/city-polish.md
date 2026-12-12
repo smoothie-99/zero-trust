@@ -1,0 +1,2 @@
+# City polish
+Adds procedural pedestrian and vehicle loops, day/night toggle, camera zoom/pitch, reduced motion mode and a laptop app dock. Ambient agents are visual only, no traffic collision or navigation AI. Arrest remains a fictional modal with an ambient guard model behind it. Existing three isolated assessment missions remain unchanged. No imported assets or network calls added. Tests/build must be checked in CI; browser visual checks pending.

@@ -1,0 +1,2 @@
+# Independent company profiles
+Each fictional site has its own reserved .test domain, documentation IP, company branding, document set, storage resource and session identifier. Virtual terminal only accepts the active company scope. Scenario state and evidence reset each visit. Existing evidence-based assessment remains a conceptual exercise, not exploit execution. Three sites still share the same generic topology and request engine; no external traffic, real database or real cloud service. CI/browser verification required.

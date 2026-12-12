@@ -1,0 +1,3 @@
+# CLI / UX revision
+All commands are browser-local simulations, not a real shell or AWS connection. Six cases use documented CLI-style syntax. Backend case models a corrected configuration awaiting service restart, not a claim that restarting alone fixes an authorization vulnerability. Network case assumes a preexisting restricted WEB allow rule; removal of broad port access is simulated. Cloud case only models S3 public access block, not complete IAM verification.
+Server selection opens a shared terminal with a changed host context; independent terminal histories are not implemented. Hover enables WASD, right-drag rotates camera (no pointer lock), click connects. Optional 3D view. Settings separately accessible. Build and browser tests pending.
