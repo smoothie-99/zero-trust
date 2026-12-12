@@ -26,3 +26,6 @@ Move the mouse over the 3D scene for free orbit (toggle in settings); right-drag
 Space jumps. Impact launches cause a brief tumble-like pose and recovery; moving traffic can trigger recoil even when standing still. Reduced motion disables jumps and launches. This is arcade physics, not articulated ragdoll or rigid-body simulation.
 
 Collision, jump and landing have short synthesized sound effects, with a mute toggle. Both keyboard and button laptop interaction are gated during airborne/recovery states. No additional physics dependency.
+
+## Mission flow
+Red: start, collect required evidence, choose the finding, verify and claim proof, close laptop to view animated outcome. Blue: start, select alerted host, inspect, remediate and verify all six incidents; the guide tracks progress. Block characters and outcome scenes, local progress, optional sounds. See docs/final-release.md for verification and deployment status.
