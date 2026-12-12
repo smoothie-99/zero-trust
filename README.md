@@ -24,3 +24,5 @@ Vercel: Vite preset, npm install, npm run build, dist output. See vercel.json. D
 Move the mouse over the 3D scene for free orbit (toggle in settings); right-drag mode is available. Wheel zoom. Arcade recoil on walking/running into buildings, selected props and moving street objects; stronger at sprint speed. Reduced motion or recoil toggle disables launch. Collision is an approximate game model, not full rigid-body physics.
 
 Space jumps. Impact launches cause a brief tumble-like pose and recovery; moving traffic can trigger recoil even when standing still. Reduced motion disables jumps and launches. This is arcade physics, not articulated ragdoll or rigid-body simulation.
+
+Collision, jump and landing have short synthesized sound effects, with a mute toggle. Both keyboard and button laptop interaction are gated during airborne/recovery states. No additional physics dependency.
