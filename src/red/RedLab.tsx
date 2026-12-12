@@ -17,7 +17,7 @@ const running=state.phase==='running';const ended=state.phase==='won'||state.pha
 function commit(s:Lab){live.current=s;setState(s)}
 function sync(){if(missionClock.current.paused)return live.current;return tick(live.current,missionClock.current.elapsed(Date.now()))}
 function finishOnce(s:Lab){if(saved.current||!(s.phase==='won'||s.phase==='lost'))return;saved.current=true;setRecords(writeRecord(s));if(s.phase==='won')onComplete?.();else if(fixedMission)onFailure?.(s.reason)}
-function exitLaptop(){if(missionClock.current.paused)return;const {state:s,decision}=resolveExit(live.current,Date.now()-started.current);commit(s);finishOnce(s);if(decision==='arrest'&&fixedMission)return;onExit()}
+function exitLaptop(){if(missionClock.current.paused)return;const {state:s,decision}=resolveExit(live.current,missionClock.current.elapsed(Date.now()));commit(s);finishOnce(s);if(decision==='arrest'&&fixedMission)return;onExit()}
 useEffect(()=>{if(!fixedMission||!visible)return;const close=(e:KeyboardEvent)=>{if(e.key==='Escape'&&!e.repeat){e.preventDefault();e.stopPropagation();exitLaptop()}};window.addEventListener('keydown',close);return()=>window.removeEventListener('keydown',close)},[fixedMission,visible,onExit,onFailure,onComplete]);
 useEffect(()=>{if(!running)return;const update=()=>{if(!missionClock.current.paused)commit(sync())};const id=window.setInterval(update,200);document.addEventListener('visibilitychange',update);window.addEventListener('focus',update);return()=>{clearInterval(id);document.removeEventListener('visibilitychange',update);window.removeEventListener('focus',update)}},[running]);
 useEffect(()=>{if(output.current)output.current.scrollTop=output.current.scrollHeight},[terminal,visible]);
