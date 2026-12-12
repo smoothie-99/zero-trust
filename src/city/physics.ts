@@ -18,3 +18,8 @@ export function launch(dx:number,dz:number,speed:number,hitX:boolean,hitZ:boolea
 export function advanceBounce(p:Point,b:Bounce,dt:number,colliders:Collider[]=staticColliders){if(!b.active)return {position:p,bounce:b};const t=Math.min(.05,Math.max(0,dt));const r=collisionMove(p,b.vx*t,b.vz*t,colliders);const vy=b.vy-14*t,y=b.y+b.vy*t-7*t*t,age=b.age+t;const drag=Math.exp(-2.2*t);if((y<=0&&vy<0)||age>1.5)return {position:r.position,bounce:idleBounce()};return {position:r.position,bounce:{vx:r.hitX?0:b.vx*drag,vz:r.hitZ?0:b.vz*drag,y:Math.max(0,y),vy,age,active:true}}}
 export function cameraOrbit(yaw:number,elevation:number,distance:number){const h=Math.cos(elevation)*distance;return {x:Math.sin(yaw)*h,y:Math.sin(elevation)*distance,z:Math.cos(yaw)*h}}
 export function clampElevation(v:number){return Math.max(-.12,Math.min(1.35,v))}
+
+export function jump(vx=0,vz=0):Bounce{return {vx,vz,y:0,vy:5.8,age:0,active:true}}
+export function overlaps(p:Point,b:Collider){return Math.abs(p.x-b.x)<b.rx+radius&&Math.abs(p.z-b.z)<b.rz+radius}
+export function trafficImpulse(p:Point,b:Collider):Bounce{let dx=p.x-b.x,dz=p.z-b.z;if(Math.abs(dx)+Math.abs(dz)<.001)dx=1;const n=Math.hypot(dx,dz);const strength=b.kind==='vehicle'?7:3.3;return {vx:dx/n*strength,vz:dz/n*strength,y:0,vy:b.kind==='vehicle'?6:3.1,age:0,active:true}}
+export function recoveryPose(elapsed:number,duration=.75){return Math.max(0,1-Math.max(0,elapsed)/duration)*1.25}
