@@ -1,31 +1,137 @@
 # ZERO TRUST — ZERO CITY
-Third-person browser-based fictional cyber range. Explore four buildings, open a laptop, investigate synthetic systems, complete objectives and collect cosmetic rewards. Blue Team retains six SOC response scenarios.
 
-## Run locally
+**3D 오픈월드 기반 브라우저 보안 훈련 게임**
+
+가상의 도시에서 기업의 보안 문제를 조사하는 Red Team과, 보안 관제실에서 인프라 사고를 해결하는 Blue Team을 경험합니다. 별도 설치나 회원가입 없이 브라우저에서 플레이할 수 있습니다.
+
+[게임 실행 (Vercel)](https://zero-trust-livid.vercel.app/) · [자동화 검증 결과](https://github.com/smoothie-99/zero-trust/actions/runs/48950020942) · [게임 소스 기준 커밋](https://github.com/smoothie-99/zero-trust/tree/067cb669c95883498c06e0ae4317080f55d049de)
+
+## 주요 기능
+
+- **Red Team:** 3인칭 도시 탐험, 기업별 가상 노트북과 터미널, 증거 수집 및 검증, 장비 보상과 진행도 저장
+- **Blue Team:** 3D/2D 보안 관제실, 가상 서버 접속, 로그 조사·대응·복구 검증
+- **공통:** 5분 임무, 일시정지·재개, 단계별 안내, 성공·실패 연출, 로컬 기록 저장
+- **게임 연출:** 블록형 캐릭터, 점프·충돌 반동·회복, 보안팀 대사, 효과음 및 동작 감소 옵션
+
+## 기술 스택
+
+| 구분 | 기술 |
+|---|---|
+| Frontend | React 19, TypeScript, Vite 6 |
+| 3D | Three.js, React Three Fiber, Drei |
+| 상태 및 저장 | React 상태, LocalStorage |
+| 테스트 | Vitest, Playwright (Chromium) |
+| CI/CD | GitHub Actions, Vercel |
+
+## 플레이 방법
+
+### Red Team — ZERO CITY
+
+1. 도시에서 기업 건물에 접근하고 E 키 또는 노트북 열기 버튼을 누릅니다.
+2. 임무를 시작하고 가상 브라우저·터미널에서 필수 증거를 수집합니다.
+3. 조사 노트에서 발견 사항을 선택하여 검증하고 훈련 증표를 확인한 뒤 노트북을 닫습니다.
+
+| 기업 | 주요 훈련 | 보상 |
+|---|---|---|
+| ORBIT BANK | 접근 정책과 감사 결과 비교, SQL 입력 경계 비교 | 빈티지 가죽 백팩 |
+| NIMBUS CLOUD | 가상 객체 저장소 공개 접근 통제 점검 | 크리스탈 키링 |
+| SIGNAL TECH | 서비스 의존성 및 웹 출력 경계 분석 | 골드 패치 |
+| NEXUS IDC | 가상 Linux 파일 소유권·읽기 권한 조사 | 실버 카라비너 |
+
+필수 증거와 다음 행동은 노트북에서 확인할 수 있습니다. 성공하면 장비를 획득하고 도시 진행도가 갱신됩니다. 제한 시간 초과 또는 탐지 위험도 100% 도달 시 가상의 체포 장면이 표시됩니다. 제한 시간 전에 노트북을 닫으면 안전하게 철수하며 미완료 임무는 초기화됩니다. 이미 획득한 장비는 유지됩니다.
+
+### Blue Team — SOC
+
+임무 시작 → 사고 대상 서버 접속 → 로그/설정 조사 → 대응 명령 실행 → 복구 검증.
+
+SSH 인증 이상, DB 네트워크 정책, API 접근 제어, 컨테이너 장애, Cloud 접근 정책, DNS 장애 등 6개 사고를 해결합니다. 모든 사고를 검증하면 성공하며, 제한 시간 초과 또는 무결성·가용성 소진 시 실패합니다. 명령어 힌트와 사고별 진행 목록을 제공합니다.
+
+### 조작 방법
+
+| 조작 | Red Team | Blue Team |
+|---|---|---|
+| WASD | 이동 | 3D 관제실 이동 (마우스를 관제실에 올린 상태) |
+| 방향키 | 이동 | 터미널 ↑/↓ 명령 이력 |
+| 마우스 | 자유 시점 (설정에서 우클릭 방식 선택 가능) | 우클릭 드래그 시점 변경 |
+| Shift / Space | 달리기 / 점프 | — |
+| 휠 | 카메라 확대·축소 | — |
+| M / E | 지도 / 노트북 열기 | — |
+| Esc | 노트북 닫기 | — |
+| T / Enter | Enter로 명령 실행 | 터미널 포커스 / 명령 실행 |
+
+두 모드에서 임무 중 **일시정지 → 계속하기**를 이용할 수 있습니다. 정지 시간은 임무 제한 시간에 포함되지 않습니다.
+
+## 로컬 실행
+
+Node.js 22 권장 (CI 기준).
+
+```bash
+git clone https://github.com/smoothie-99/zero-trust.git
+cd zero-trust
 npm install
+npm run dev
+```
+
+터미널에 표시된 로컬 주소를 브라우저에서 엽니다.
+
+```bash
 npm test
 npm run build
-npm run dev
+npx playwright install chromium
+npm run test:e2e
+```
 
-## Controls
-WASD / arrows move, Shift runs, mouse free orbit (or right-drag), wheel zooms, M map, E opens laptop near a building. Start a mission for a five-minute countdown. Esc or close safely withdraws before timeout; timeout or risk 100 triggers fictional arrest and respawn. Success grants a cosmetic reward once, stored locally. Withdrawal resets the unfinished attempt.
+## 검증 결과
 
-## Red Team
-ORBIT BANK: role and policy comparison, SQL input boundary mini lab.
-NIMBUS CLOUD: synthetic object storage audit.
-SIGNAL TECH: API and dependency health, web output boundary mini lab.
-NEXUS IDC: read-only virtual Linux filesystem and permission audit.
+기능 검증 기준 커밋: [119fdf2](https://github.com/smoothie-99/zero-trust/commit/119fdf2b0824be73f9b3c9ade2370d6e77d1cf55).
 
-All systems are fictional, no real shell, external requests, exploit execution or credentials. Mini labs use fixed benign inputs. Procedural graphics and simplified systems; no full penetration testing engine or LLM.
-## Deploy
-Vercel: Vite preset, npm install, npm run build, dist output. See vercel.json. Deployment not yet performed. CI validates tests/build; manual browser and difficulty play records required. Explicit mission pause/resume is supported in both modes; paused duration is excluded from the countdown. MIT.
+| 검증 항목 | 결과 |
+|---|---|
+| Vitest | 14개 파일, 55개 테스트 통과 |
+| TypeScript / Vite 빌드 | 통과 |
+| Playwright Chromium | 5개 테스트 통과 |
+| 1366×768 / 1920×1080 | 테스트 대상 화면의 가로 오버플로 없음 |
+| 동일 입력 10회 | 155.2ms, 로그 10건 확인 |
+| 포커스 복귀 | 테스트 통과 |
+| 일시정지 | 양 모드 시간 로직 및 Blue Team 브라우저 테스트 통과 |
+| 10분 연속 도시 실행 | 600.252초, 콘솔/페이지 오류 0건, 지도 조작 확인 |
+| 사용자 직접 검증 | 미션 성공·실패, 키링 지급 확인 |
+| 공개 접근 | 사용자 시크릿 창에서 게임·소스 접근, 양 모드 입장 및 조작, 콘솔 확인 완료 |
 
-## Camera and collision
-Move the mouse over the 3D scene for free orbit (toggle in settings); right-drag mode is available. Wheel zoom. Arcade recoil on walking/running into buildings, selected props and moving street objects; stronger at sprint speed. Reduced motion or recoil toggle disables launch. Collision is an approximate game model, not full rigid-body physics.
+검증 범위와 세부 결과: [자동화 테스트 증적](docs/acceptance-evidence.md), [검증 체크리스트](docs/release-checklist.md).
 
-Space jumps. Impact launches cause a brief tumble-like pose and recovery; moving traffic can trigger recoil even when standing still. Reduced motion disables jumps and launches. This is arcade physics, not articulated ragdoll or rigid-body simulation.
+### 난이도 실험
 
-Collision, jump and landing have short synthesized sound effects, with a mute toggle. Both keyboard and button laptop interaction are gated during airborne/recovery states. No additional physics dependency.
+동일한 ORBIT BANK 시나리오에서 오답당 위험도 증가량만 변경하여 엔진 수준의 자동 실험을 각각 10회 수행했습니다.
 
-## Mission flow
-Red: start, collect required evidence, choose the finding, verify and claim proof, close laptop to view animated outcome. Blue: start, select alerted host, inspect, remediate and verify all six incidents; the guide tracks progress. Block characters and outcome scenes, local progress, optional sounds. See docs/final-release.md for verification and deployment status.
+| 항목 | 기본 +20%p | 고급 +25%p |
+|---|---:|---:|
+| 성공 | 10/10 | 8/10 |
+| 점수 범위 | 828~992 | 0~992 |
+| 중앙값 | 910 | 890 |
+
+고급 난이도에서는 오답 4회로 인한 세션 차단이 2회 반복되어 기본값 20%p를 유지했습니다. 경과 시간은 스크립트의 가상 시간이며 사람의 실제 플레이 시간과 다릅니다. 직접 플레이 20회 기록은 별도로 확인해야 합니다.
+
+[실험 원시 기록](docs/difficulty-scripted-results.csv) · [분석](docs/difficulty-analysis.md)
+
+## 보안 및 설계 범위
+
+- 모든 기업·서버·데이터·터미널 명령은 가상의 로컬 시뮬레이션입니다. 실제 외부 대상 공격, 셸 실행, 클라우드 API 호출 또는 실제 권한 상승은 수행하지 않습니다.
+- 입력 경계 실습은 고정된 교육용 샘플과 가상의 처리 결과를 비교합니다. 실제 SQL 또는 삽입 스크립트를 실행하지 않습니다.
+- 진행도와 기록은 브라우저 LocalStorage에 저장되며, 손상된 저장 데이터는 기본값으로 복구합니다. 서버 계정이나 실제 인증정보가 필요하지 않습니다.
+- 사용자 로컬 검사에서 Git 이력·프로젝트·빌드 Gitleaks 시크릿 검출 0건을 보고했습니다. 개인정보 패턴 후보는 검토 결과 그래픽 소수 상수 오탐이었으며, 확인한 범위에서 실제 개인정보가 발견되지 않았습니다.
+- 그래픽과 충돌은 절차적 모델 및 아케이드 물리입니다. 완전한 침투 테스트 엔진이나 실제 강체 물리 시스템은 아닙니다.
+
+[보안 검사 상세](docs/security-verification.md)
+
+## 배포
+
+- 공개 URL: https://zero-trust-livid.vercel.app/
+- Vercel Production Branch: main
+- Framework: Vite / Build: npm run build / Output: dist
+- 별도 환경 변수 없음
+- 사용자 비로그인 접근 검증 완료 (2026-12-12)
+
+## 라이선스
+
+[MIT](LICENSE)
